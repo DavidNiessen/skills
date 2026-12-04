@@ -24,7 +24,7 @@ On Claude Code 2.1.275 or later, one line does both:
 
 | Plugin | Skills |
 | --- | --- |
-| `dev` | `name-finder`, `open-source-ready`, `readme-studio`, `release-pipeline` |
+| `dev` | `name-finder`, `open-source-ready`, `readme-studio`, `release-pipeline`, `security-audit` |
 | `dj` | `lexicon-beatgrid-repair`, `lexicon-cuepoints`, `lexicon-library-cleanup` |
 
 Plugin skills are namespaced, for example `/dev:release-pipeline`. Update with `/plugin marketplace update davidniessen-skills`. Plugins carry no fixed version, so every new commit on `main` is an update.
@@ -65,6 +65,10 @@ skills/
     release-pipeline/
       SKILL.md
       templates/
+    security-audit/
+      SKILL.md
+      references/
+      scripts/
   dj/
     lexicon-beatgrid-repair/
       SKILL.md
