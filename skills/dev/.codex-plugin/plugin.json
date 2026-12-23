@@ -1,0 +1,24 @@
+{
+  "name": "dev",
+  "version": "1.0.0",
+  "description": "Check project names, prepare repositories for open source, write READMEs, audit security and set up releases.",
+  "author": { "name": "David Nießen" },
+  "homepage": "https://davidniessen.github.io/skills/",
+  "repository": "https://github.com/DavidNiessen/skills",
+  "license": "MIT",
+  "skills": [
+    "./name-finder",
+    "./open-source-ready",
+    "./readme-studio",
+    "./release-pipeline",
+    "./security-audit"
+  ],
+  "interface": {
+    "displayName": "Developer Skills",
+    "shortDescription": "Prepare and ship open source",
+    "developerName": "David Nießen",
+    "category": "Developer Tools",
+    "logo": "./.codex-plugin/icon.svg",
+    "composerIcon": "./.codex-plugin/icon.svg"
+  }
+}
