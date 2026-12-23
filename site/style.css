@@ -181,7 +181,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .start-here path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.2s 1.4s var(--out) forwards; }
 .panel-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .panel-top h2 { font-size: 26px; }
-.install-tabs { display: flex; gap: 8px; }
+.install-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .install-tabs [role="tab"] { min-height: 44px; padding: 4px 16px; background: var(--surface); border: 2.5px solid var(--ink); border-radius: var(--wobble); font-family: var(--hand); font-weight: 700; font-size: 17px; transition: transform .3s var(--spring), background-color .2s, box-shadow .2s; }
 .install-tabs [role="tab"]:hover { transform: translateY(-2px) rotate(-2deg); }
 .install-tabs [aria-selected="true"] { background: var(--tone-1); color: var(--on-tone); box-shadow: 3px 3px 0 var(--shadow); transform: rotate(-2deg); }
@@ -193,7 +193,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .command-line, .skill-install { display: flex; align-items: center; gap: 10px; min-width: 0; margin-top: 12px; padding: 3px 4px 3px 14px; background: var(--code-bg); border: 2.5px solid var(--ink); border-radius: var(--wobble-sm); transition: transform .3s var(--spring), background-color .4s; }
 .command-line:hover, .skill-install:hover { transform: rotate(-.4deg) translateX(2px); }
 .prompt { font-family: var(--mono); color: var(--coral); font-weight: 700; user-select: none; }
-.command-line code, .skill-install code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding-block: 8px; scrollbar-width: thin; }
+.command-line code, .skill-install code { flex: 1; min-width: 0; overflow-wrap: anywhere; padding-block: 8px; }
+.hint a { text-decoration: underline; text-underline-offset: 3px; }
 .hint { margin: 12px 0 0; font-size: 17px; color: var(--ink-soft); }
 
 .icon-button { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0; background: var(--tone-all); color: #2b2440; border: 2.5px solid var(--ink); border-radius: 14px 9px 13px 8px / 9px 13px 8px 14px; box-shadow: 3px 3px 0 var(--shadow); transition: transform .3s var(--spring), box-shadow .15s, background-color .25s; }
@@ -408,12 +409,19 @@ kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; 
   .nav-link { padding: 0 10px; }
   .notebook { padding: 36px 14px 16px 34px; background-image: linear-gradient(90deg, transparent 20px, var(--margin-line) 20px 22px, transparent 22px), repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 33px); box-shadow: 5px 5px 0 var(--shadow); }
   .panel-top h2 { font-size: 22px; }
+  .install-tabs { display: grid; width: 100%; grid-template-columns: 1fr 1.4fr 1fr; gap: 5px; }
+  .install-tabs [role="tab"] { padding: 4px; font-size: 16px; line-height: 1.2; text-wrap: balance; }
   .command-line, .skill-install { padding-left: 10px; }
   .skill { padding: 28px 18px 18px; }
   .skill h3 { font-size: 25px; }
   .sticky-note { padding: 48px 22px 34px; }
   .search { width: 100%; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 360px) {
+  .command-line .prompt { display: none; }
+  .command-line code, .skill-install code { font-size: 13px; }
 }
 
 /* ---------- Motion preferences ---------- */

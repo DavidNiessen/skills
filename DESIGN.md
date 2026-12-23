@@ -9,9 +9,9 @@ A colorful, hand-drawn paper sketchbook. The catalog and install commands stay t
 - Penny, a pencil mascot, follows the pointer with her eyes, blinks, and gives tips when poked.
 - Motion: highlighter and scribble underline draw in, cards pop in on scroll and tilt toward the pointer, filtering animates cards into place, copying bursts paper confetti with a sticker toast, the theme switch reveals the new theme in a circle from the toggle, and the mouse leaves a fading pencil trail in the hero. All of it is disabled under reduced motion.
 - 44px minimum interactive targets and dashed, visible focus rings. Text meets 4.5:1 contrast in both themes.
-- Responsive single-column reading order on small screens; commands scroll horizontally without widening the page.
+- Small screens use a single column. Long commands wrap within their cards and copy as a single line.
 - Theme follows the system until the toggle is used, then the choice is remembered. All content is present without JavaScript; scripts enhance theming, search, category filtering, copying and animation.
 
-- The install panel has two tabs, Claude Code (marketplace plus one plugin per category) and skills CLI, and remembers the choice. Without JavaScript both methods are listed in sequence. Each skill shows both install commands.
+- The install panel remembers the selected tab across visits. Claude Code and ChatGPT / Codex offer category plugins, while the skills CLI installs individual skills. Each card shows all three commands. Without JavaScript the panel lists all three methods in sequence.
 
 The primary surface is a Read catalog with an Operate installation action. Success is finding a skill, understanding its scope, and copying the correct command.
