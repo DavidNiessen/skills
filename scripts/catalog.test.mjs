@@ -51,13 +51,18 @@ test('hides internal skills and follows CLI nesting and shadowing rules', async 
 test('escapes metadata before embedding it in HTML and attributes', () => {
   assert.equal(escapeHTML('<script a="x">&\'</script>'), '&lt;script a=&quot;x&quot;&gt;&amp;&#39;&lt;/script&gt;');
 });
-test('pairs skills with their Claude Code plugin and rejects unlisted skills', async t => {
+test('generates both marketplace commands and rejects missing or mismatched plugins', async t => {
   const f = await fixture(t);
   await f.add('dj/repair', '---\nname: beat-repair\ndescription: Repair\n---\n');
   const skills = await discoverSkills(f.root, 'owner/repo');
   const marketplace = { name: 'owner-skills', plugins: [{ name: 'dj', skills: ['./skills/dj/repair/'] }] };
-  const [skill] = attachPlugins(skills, marketplace);
+  const codex = { name: 'codex-skills', plugins: [{ name: 'dj', skills: ['skills/dj/repair'] }] };
+  const [skill] = attachPlugins(skills, marketplace, codex);
   assert.equal(skill.plugin, 'dj');
   assert.equal(skill.claudeCommand, '/plugin install dj@owner-skills');
-  assert.throws(() => attachPlugins(skills, { name: 'owner-skills', plugins: [] }), /not listed/);
+  assert.equal(skill.codexCommand, 'codex plugin add dj@codex-skills');
+  assert.throws(() => attachPlugins(skills, { name: 'owner-skills', plugins: [] }, codex), /not listed/);
+  assert.throws(() => attachPlugins(skills, marketplace, { ...codex, plugins: [] }), /Codex dj/);
+  codex.plugins[0].name = 'dev';
+  assert.throws(() => attachPlugins(skills, marketplace, codex), /Codex dj/);
 });

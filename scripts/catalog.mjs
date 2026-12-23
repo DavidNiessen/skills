@@ -47,16 +47,28 @@ export async function discoverSkills(root, repository) {
   return skills.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-// Pair each skill with the Claude Code plugin that ships it, from .claude-plugin/marketplace.json.
-export function attachPlugins(skills, marketplace) {
+function indexPlugins(marketplace) {
   if (!marketplace || typeof marketplace.name !== 'string' || !Array.isArray(marketplace.plugins)) throw new Error('Invalid marketplace manifest');
   const pluginFor = new Map();
   for (const plugin of marketplace.plugins) {
     for (const location of plugin.skills ?? []) pluginFor.set(location.replace(/^\.\//, '').replace(/\/+$/, ''), plugin.name);
   }
+  return pluginFor;
+}
+
+// Both marketplaces ship the same categories, with different install commands.
+export function attachPlugins(skills, claude, codex) {
+  const claudePlugins = indexPlugins(claude);
+  const codexPlugins = indexPlugins(codex);
   return skills.map(skill => {
-    const plugin = pluginFor.get(skill.path.replace(/\/SKILL\.md$/, ''));
+    const directory = skill.path.replace(/\/SKILL\.md$/, '');
+    const plugin = claudePlugins.get(directory);
     if (!plugin) throw new Error(`Skill ${skill.name} is not listed in .claude-plugin/marketplace.json`);
-    return { ...skill, plugin, claudeCommand: `/plugin install ${plugin}@${marketplace.name}` };
+    if (codexPlugins.get(directory) !== plugin) throw new Error(`Skill ${skill.name} must belong to the Codex ${plugin} plugin`);
+    return {
+      ...skill, plugin,
+      claudeCommand: `/plugin install ${plugin}@${claude.name}`,
+      codexCommand: `codex plugin add ${plugin}@${codex.name}`
+    };
   });
 }

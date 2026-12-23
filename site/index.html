@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fff4dc" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1e1b33" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Reusable AI skills by {{OWNER}}. Browse the collection, read the instructions, and install from the Claude Code marketplace or with the skills CLI.">
+  <meta name="description" content="Reusable AI skills by {{OWNER}}. Browse the collection, read the instructions, and install with Claude Code, ChatGPT desktop, Codex or the skills CLI.">
   <title>Skills — {{OWNER}}</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/kalam-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,17 +46,26 @@
           <div class="notebook" aria-labelledby="install-title" data-reveal>
             <div class="spiral" aria-hidden="true"></div>
             <svg class="start-here" aria-hidden="true" viewBox="0 0 160 110"><path d="M150 12c-30 4-70 18-92 48S30 96 18 98"/><path d="M14 80l4 18 18-6"/><text x="70" y="-4">start here!</text></svg>
-            <div class="panel-top"><h2 id="install-title">Install the collection</h2>
-              <div class="install-tabs" role="tablist" aria-label="Installation method" data-enhance hidden><button type="button" role="tab" id="tab-claude" aria-controls="install-claude" aria-selected="true">Claude Code</button><button type="button" role="tab" id="tab-cli" aria-controls="install-cli" aria-selected="false" tabindex="-1">skills CLI</button></div></div>
+            <div class="panel-top"><h2 id="install-title">Install skills</h2>
+              <div class="install-tabs" role="tablist" aria-label="Installation method" data-enhance hidden>
+                <button type="button" role="tab" id="tab-claude" aria-controls="install-claude" aria-selected="true">Claude Code</button>
+                <button type="button" role="tab" id="tab-codex" aria-controls="install-codex" aria-selected="false" tabindex="-1">ChatGPT / Codex</button>
+                <button type="button" role="tab" id="tab-cli" aria-controls="install-cli" aria-selected="false" tabindex="-1">skills CLI</button>
+              </div>
+            </div>
             <div class="install-option" id="install-claude" role="tabpanel" aria-labelledby="tab-claude">
               <h3 class="install-option-title">Claude Code</h3>
-              <div class="command-line"><span aria-hidden="true" class="prompt">&gt;</span><code>{{MARKETPLACE_COMMAND}}</code><button class="icon-button" data-copy="{{MARKETPLACE_COMMAND}}" aria-label="Copy command that adds the Claude Code marketplace">{{COPY_ICON}}</button></div>
-              {{PLUGIN_COMMANDS}}
+              {{CLAUDE_COMMANDS}}
               <p class="hint">Add the marketplace once, then install the plugin for each category you want.</p>
+            </div>
+            <div class="install-option" id="install-codex" role="tabpanel" aria-labelledby="tab-codex">
+              <h3 class="install-option-title">ChatGPT desktop / Codex</h3>
+              {{CODEX_COMMANDS}}
+              <p class="hint">Run the first command once in your terminal. Then install a plugin with the Codex CLI or restart ChatGPT desktop and select <strong>{{MARKETPLACE_TITLE}}</strong> in Plugins.</p>
             </div>
             <div class="install-option" id="install-cli" role="tabpanel" aria-labelledby="tab-cli">
               <h3 class="install-option-title">skills CLI, for any agent</h3>
-              <div class="command-line"><span aria-hidden="true" class="prompt">$</span><code>{{COMMAND}}</code><button class="icon-button" data-copy="{{COMMAND}}" aria-label="Copy collection install command">{{COPY_ICON}}</button></div>
+              {{CLI_COMMAND}}
               <p class="hint">Choose the skills and agents during installation.</p>
             </div>
           </div>
@@ -110,7 +119,7 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><a href="https://github.com/{{OWNER}}">made with ✎ by {{OWNER}}</a><div class="footer-links"><a href="{{REPOSITORY_URL}}/blob/main/LICENSE">MIT License</a><a href="./skills.json">Catalog JSON</a><a href="{{REPOSITORY_URL}}/blob/main/.claude-plugin/marketplace.json">Marketplace manifest</a><a href="https://github.com/vercel-labs/skills">Built for skills <span aria-hidden="true">↗</span></a></div></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><a href="https://github.com/{{OWNER}}">made with ✎ by {{OWNER}}</a><div class="footer-links"><a href="{{REPOSITORY_URL}}/blob/main/LICENSE">MIT License</a><a href="./skills.json">Catalog JSON</a><a href="{{REPOSITORY_URL}}/blob/main/.claude-plugin/marketplace.json">Claude manifest</a><a href="{{REPOSITORY_URL}}/blob/main/.agents/plugins/marketplace.json">ChatGPT / Codex manifest</a><a href="https://github.com/vercel-labs/skills">Built for skills <span aria-hidden="true">↗</span></a></div></div></footer>
   <div id="toast" role="status" aria-live="polite" class="toast"></div>
 </body>
 </html>

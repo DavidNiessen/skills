@@ -1,0 +1,20 @@
+{
+  "name": "davidniessen-skills",
+  "interface": {
+    "displayName": "David Nießen’s Skills"
+  },
+  "plugins": [
+    {
+      "name": "dev",
+      "source": { "source": "local", "path": "./skills/dev" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "dj",
+      "source": { "source": "local", "path": "./skills/dj" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Creativity"
+    }
+  ]
+}

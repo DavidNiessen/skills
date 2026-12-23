@@ -28,3 +28,27 @@ test('Claude Code marketplace lists every public skill under its top-level categ
     'Update .claude-plugin/marketplace.json: add new skills to their category plugin and remove deleted or internal ones'
   );
 });
+
+test('ChatGPT and Codex offer the same category plugins and skills as Claude Code', async () => {
+  const readJSON = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+  const claude = await readJSON('.claude-plugin/marketplace.json');
+  const codex = await readJSON('.agents/plugins/marketplace.json');
+  assert.equal(codex.name, claude.name);
+  assert.ok(codex.interface.displayName.trim());
+  assert.deepEqual(codex.plugins.map(p => p.name).sort(), claude.plugins.map(p => p.name).sort());
+  for (const entry of codex.plugins) {
+    const directory = `./skills/${entry.name}`;
+    assert.deepEqual(entry.source, { source: 'local', path: directory });
+    assert.deepEqual(entry.policy, { installation: 'AVAILABLE', authentication: 'ON_INSTALL' });
+    const manifest = await readJSON(`${directory}/.codex-plugin/plugin.json`);
+    assert.equal(manifest.name, entry.name);
+    assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+    assert.equal(manifest.interface.category, entry.category);
+    assert.ok(manifest.interface.shortDescription.length <= 30);
+    const expected = claude.plugins.find(p => p.name === entry.name).skills;
+    assert.deepEqual(
+      manifest.skills.toSorted(), expected.map(skill => skill.replace(directory, '.')).sort(),
+      `Update ${directory}/.codex-plugin/plugin.json to match the Claude Code skill paths`
+    );
+  }
+});
