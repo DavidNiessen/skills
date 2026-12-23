@@ -6,6 +6,32 @@ Reusable AI skills by [David Niessen](https://github.com/DavidNiessen).
 
 ## Install
 
+Both marketplaces offer the same two plugins. To install a single skill, use the [skills CLI](#skills-cli-any-agent).
+
+| Plugin | Skills |
+| --- | --- |
+| `dev` | `name-finder`, `open-source-ready`, `readme-studio`, `release-pipeline`, `security-audit` |
+| `dj` | `lexicon-beatgrid-repair`, `lexicon-cuepoints`, `lexicon-library-cleanup` |
+
+### ChatGPT desktop / Codex plugin marketplace
+
+Add the [marketplace](.agents/plugins/marketplace.json) once in a terminal with the Codex CLI.
+
+```sh
+codex plugin marketplace add DavidNiessen/skills
+```
+
+In the **ChatGPT desktop app**, restart the app, open **Plugins**, and choose **David Nießen’s Skills** as the source. Install **Developer Skills** or **Lexicon DJ Skills**. This [repository marketplace](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list) is separate from the public plugin directory.
+
+In the **Codex CLI**, run either or both commands.
+
+```sh
+codex plugin add dev@davidniessen-skills
+codex plugin add dj@davidniessen-skills
+```
+
+Start a new chat to use the skills. To refresh the marketplace, run `codex plugin marketplace upgrade davidniessen-skills`.
+
 ### Claude Code plugin marketplace
 
 Add the marketplace, then install the plugin for the category you want:
@@ -22,12 +48,7 @@ On Claude Code 2.1.275 or later, one line does both:
 /plugin install dev --marketplace DavidNiessen/skills
 ```
 
-| Plugin | Skills |
-| --- | --- |
-| `dev` | `name-finder`, `open-source-ready`, `readme-studio`, `release-pipeline`, `security-audit` |
-| `dj` | `lexicon-beatgrid-repair`, `lexicon-cuepoints`, `lexicon-library-cleanup` |
-
-Plugin skills are namespaced, for example `/dev:release-pipeline`. Update with `/plugin marketplace update davidniessen-skills`. Plugins carry no fixed version, so every new commit on `main` is an update.
+Plugin skills are namespaced, for example `/dev:release-pipeline`. Update with `/plugin marketplace update davidniessen-skills`. Claude Code plugins carry no fixed version, so every new commit on `main` is an update.
 
 ### skills CLI (any agent)
 
@@ -89,15 +110,16 @@ The CLI supports category folders under `skills/`, up to three directory levels:
    ```
 
 3. Write the skill's instructions below the frontmatter. Keep supporting scripts and references in the skill's folder.
-4. Add the skill folder to its category's plugin in `.claude-plugin/marketplace.json` (`skills/dev/code-review` goes into the `dev` plugin's `skills` list). A new category needs a new plugin entry with `"source": "./"` and `"strict": false`. `npm test` fails when the manifest and the skills folder disagree.
-5. Run `npm ci`, `npm test`, `npm run build`, and optionally `npx skills add . --list` and `claude plugin validate .`.
-6. Push to `main`. GitHub Actions rebuilds and deploys the catalog automatically.
+4. Add the skill to both plugins’ `skills` arrays. For example, add `./skills/dev/code-review` to the `dev` entry in [Claude Code](.claude-plugin/marketplace.json) and `./code-review` to the [Codex plugin](skills/dev/.codex-plugin/plugin.json). Bump the Codex plugin version when its contents change.
+5. For a new category, add a Claude Code entry with `"source": "./"` and `"strict": false`. Create `skills/<category>/.codex-plugin/plugin.json` and register `./skills/<category>` in [the ChatGPT / Codex marketplace](.agents/plugins/marketplace.json). Both plugins use the category name.
+6. Run `npm ci`, `npm test` and `npm run build`. Optionally check discovery with `npx skills add . --list` and `claude plugin validate .`. The tests compare the manifests with the public skills on disk.
+7. Merge the changes into `main` to trigger the GitHub Pages deployment.
 
 No website catalog entries need editing. The build reads every discoverable `SKILL.md`, validates YAML and unique names, and derives categories, descriptions, source links, counts, filters, and install commands. Optional `metadata.display-name` overrides the automatically formatted title. Internal skills (`metadata.internal: true`) are excluded from the public catalog, following the CLI's default discovery behavior; their files remain public in this repository.
 
 ## Website
 
-A small static site with a colorful hand-drawn paper look in light and dark mode: self-hosted Kalam and Patrick Hand typography, a spiral-notebook install panel with Claude Code and skills CLI tabs, pastel skill cards, a pencil mascot, accessible search, category filters, and clipboard controls with confetti. The full catalog is rendered into HTML, so content and installation instructions remain readable without JavaScript. Search and copy controls are progressive enhancements. No GitHub API token, runtime API calls, or manually maintained skill list is needed.
+The static site has a hand-drawn paper theme in light and dark mode, self-hosted Kalam and Patrick Hand typography, pastel skill cards and a pencil mascot. The notebook has tabs for Claude Code, ChatGPT / Codex and the skills CLI. The full catalog and install commands remain readable without JavaScript. JavaScript adds search, filters, remembered tab selection and copy buttons with confetti.
 
 ```sh
 npm ci
@@ -106,7 +128,9 @@ npm run preview
 # http://localhost:4173
 ```
 
-`dist/skills.json` provides the generated machine-readable catalog, including each skill's Claude Code plugin and the marketplace's install commands. Plugin assignments come from `.claude-plugin/marketplace.json`, and the build fails if a public skill is missing from it. The `GITHUB_REPOSITORY` environment variable supplies the repository identity in Actions. When reusing this project in a different repository, update the local fallback in `scripts/build.mjs` and README links. The workflow deploys pushes to `main`; pull requests run tests and a build without publishing.
+`dist/skills.json` includes the Claude Code commands under `marketplace` and the ChatGPT / Codex commands under `codexMarketplace`. Each skill has a `plugin`, `claudeCommand`, `codexCommand` and individual skills CLI `command`. The build fails if a public skill is missing from either marketplace or assigned to different plugins.
+
+The `GITHUB_REPOSITORY` environment variable supplies the repository identity in Actions. When reusing this project in a different repository, update the local fallback in `scripts/build.mjs`, plugin metadata and README links. The workflow deploys pushes to `main`. Pull requests run tests and a build without publishing.
 
 For a fork or fresh repository, enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once. See [GitHub's Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
