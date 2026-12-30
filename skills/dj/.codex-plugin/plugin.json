@@ -1,7 +1,7 @@
 {
   "name": "dj",
-  "version": "1.1.0",
-  "description": "Repair beatgrids, place cue points on phrase boundaries and clean up metadata in a Lexicon DJ library.",
+  "version": "1.2.0",
+  "description": "Repair beatgrids, place phrase-based cue points, rate dancefloor energy and clean up metadata in a Lexicon DJ library.",
   "author": { "name": "David Nießen" },
   "homepage": "https://davidniessen.github.io/skills/",
   "repository": "https://github.com/DavidNiessen/skills",
@@ -9,11 +9,12 @@
   "skills": [
     "./lexicon-beatgrid-repair",
     "./lexicon-cuepoints",
+    "./lexicon-energy",
     "./lexicon-library-cleanup"
   ],
   "interface": {
     "displayName": "Lexicon DJ Skills",
-    "shortDescription": "Beatgrids, cues and metadata",
+    "shortDescription": "Grids, cues, energy & metadata",
     "developerName": "David Nießen",
     "category": "Creativity",
     "logo": "./.codex-plugin/icon.svg",

@@ -11,7 +11,7 @@ Both marketplaces offer the same two plugins. To install a single skill, use the
 | Plugin | Skills |
 | --- | --- |
 | `dev` | `name-finder`, `open-source-ready`, `readme-studio`, `release-pipeline`, `security-audit` |
-| `dj` | `lexicon-beatgrid-repair`, `lexicon-cuepoints`, `lexicon-library-cleanup` |
+| `dj` | `lexicon-beatgrid-repair`, `lexicon-cuepoints`, `lexicon-energy`, `lexicon-library-cleanup` |
 
 ### ChatGPT desktop / Codex plugin marketplace
 

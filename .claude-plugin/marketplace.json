@@ -30,7 +30,7 @@
     {
       "name": "dj",
       "source": "./",
-      "description": "DJ library skills for Lexicon: beatgrid repair, phrase-based cue points and metadata cleanup.",
+      "description": "Repair beatgrids, place cue points, rate dancefloor energy and clean up metadata in Lexicon DJ.",
       "author": { "name": "David Nießen" },
       "homepage": "https://davidniessen.github.io/skills/",
       "repository": "https://github.com/DavidNiessen/skills",
@@ -40,6 +40,7 @@
       "skills": [
         "./skills/dj/lexicon-beatgrid-repair",
         "./skills/dj/lexicon-cuepoints",
+        "./skills/dj/lexicon-energy",
         "./skills/dj/lexicon-library-cleanup"
       ]
     }
