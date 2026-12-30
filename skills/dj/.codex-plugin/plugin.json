@@ -1,6 +1,6 @@
 {
   "name": "dj",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Repair beatgrids, place cue points on phrase boundaries and clean up metadata in a Lexicon DJ library.",
   "author": { "name": "David Nießen" },
   "homepage": "https://davidniessen.github.io/skills/",
